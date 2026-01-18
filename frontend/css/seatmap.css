@@ -1,0 +1,193 @@
+/* Seat Map Container */
+.seatmap-container {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.seatmap-container h2 {
+    margin-bottom: 1rem;
+}
+
+/* Legend */
+.seatmap-legend {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: var(--gray-100);
+    border-radius: var(--border-radius);
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.legend-seat {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.legend-seat.available {
+    background: #4caf50;
+}
+
+.legend-seat.reserved {
+    background: #ff9800;
+}
+
+.legend-seat.booked {
+    background: #9e9e9e;
+}
+
+.legend-seat.selected {
+    background: #2196f3;
+}
+
+/* Stage */
+.stage {
+    background: var(--gray-300);
+    padding: 1rem;
+    text-align: center;
+    font-weight: bold;
+    color: var(--secondary);
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+}
+
+/* Sections */
+.seatmap-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.section {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.section-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.section-price {
+    color: var(--success);
+    font-weight: 500;
+}
+
+/* Rows */
+.row-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.row-label {
+    width: 30px;
+    text-align: center;
+    font-weight: 500;
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+/* Seats */
+.seats {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.seat {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    color: white;
+    transition: transform 0.1s, box-shadow 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seat:hover:not(.booked):not(.reserved) {
+    transform: scale(1.15);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.seat.available {
+    background: #4caf50;
+}
+
+.seat.reserved {
+    background: #ff9800;
+    cursor: not-allowed;
+}
+
+.seat.booked {
+    background: #9e9e9e;
+    cursor: not-allowed;
+}
+
+.seat.selected {
+    background: #2196f3;
+    transform: scale(1.15);
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.4);
+}
+
+/* Seat Tooltip */
+.seat[title] {
+    position: relative;
+}
+
+/* Selected Seat Info */
+.selected-seat-info {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #e3f2fd;
+    border-radius: var(--border-radius);
+    border: 1px solid #2196f3;
+}
+
+.selected-seat-info h4 {
+    color: #1976d2;
+    margin-bottom: 0.5rem;
+}
+
+.selected-seat-info p {
+    margin: 0.25rem 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .seat {
+        width: 24px;
+        height: 24px;
+        font-size: 0.6rem;
+    }
+
+    .seatmap-legend {
+        gap: 1rem;
+    }
+}

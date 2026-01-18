@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Ticketmaster MVP</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/seatmap.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="/" class="logo">Ticketmaster MVP</a>
+            <nav class="nav-links">
+                <a href="/login.html">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 2rem 20px;">
+        <div id="loading" class="loading">Loading event details...</div>
+
+        <div id="event-header" class="event-header hidden"></div>
+
+        <div class="two-column">
+            <div id="seatmap-container" class="seatmap-container">
+                <!-- Seat map will be rendered here -->
+            </div>
+
+            <div id="booking-panel" class="booking-panel">
+                <h3>Select a Seat</h3>
+                <p style="color: var(--secondary);">Click on an available seat to select it.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/seatmap.js"></script>
+    <script src="js/event.js"></script>
+</body>
+</html>

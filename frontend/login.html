@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Ticketmaster MVP</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="/" class="logo">Ticketmaster MVP</a>
+            <nav class="nav-links">
+                <a href="/index.html">Browse Events</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="auth-container">
+            <h1 id="auth-title">Login</h1>
+
+            <div id="alert" class="alert hidden"></div>
+
+            <form id="auth-form">
+                <div class="form-group" id="name-group" style="display: none;">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="Your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Password" required>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">
+                    Login
+                </button>
+            </form>
+
+            <div class="auth-toggle">
+                <span id="toggle-text">Don't have an account?</span>
+                <a href="#" id="toggle-link">Register</a>
+            </div>
+
+            <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--gray-200);">
+                <p style="font-size: 0.9rem; color: var(--secondary); text-align: center; margin-bottom: 0.5rem;">Test Credentials:</p>
+                <p style="font-size: 0.85rem; color: var(--secondary); text-align: center;">
+                    Email: test@example.com<br>
+                    Password: test123
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('auth-form');
+            const title = document.getElementById('auth-title');
+            const nameGroup = document.getElementById('name-group');
+            const submitBtn = document.getElementById('submit-btn');
+            const toggleText = document.getElementById('toggle-text');
+            const toggleLink = document.getElementById('toggle-link');
+            const alertEl = document.getElementById('alert');
+
+            let isLogin = true;
+
+            // Check if already logged in
+            if (Auth.isLoggedIn()) {
+                redirectBack();
+                return;
+            }
+
+            toggleLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                isLogin = !isLogin;
+                updateForm();
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                submitBtn.textContent = isLogin ? 'Logging in...' : 'Registering...';
+                hideAlert();
+
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const name = document.getElementById('name').value;
+
+                try {
+                    let result;
+                    if (isLogin) {
+                        result = await Api.login(email, password);
+                    } else {
+                        result = await Api.register(email, password, name);
+                    }
+
+                    Auth.setAuth(result.access_token, result.user);
+                    redirectBack();
+                } catch (error) {
+                    showAlert(error.message || 'Authentication failed', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = isLogin ? 'Login' : 'Register';
+                }
+            });
+
+            function updateForm() {
+                if (isLogin) {
+                    title.textContent = 'Login';
+                    nameGroup.style.display = 'none';
+                    submitBtn.textContent = 'Login';
+                    toggleText.textContent = "Don't have an account?";
+                    toggleLink.textContent = 'Register';
+                } else {
+                    title.textContent = 'Register';
+                    nameGroup.style.display = 'block';
+                    submitBtn.textContent = 'Register';
+                    toggleText.textContent = 'Already have an account?';
+                    toggleLink.textContent = 'Login';
+                }
+            }
+
+            function redirectBack() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const returnUrl = urlParams.get('return');
+                window.location.href = returnUrl ? decodeURIComponent(returnUrl) : '/index.html';
+            }
+
+            function showAlert(message, type) {
+                alertEl.textContent = message;
+                alertEl.className = `alert alert-${type}`;
+                alertEl.classList.remove('hidden');
+            }
+
+            function hideAlert() {
+                alertEl.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
